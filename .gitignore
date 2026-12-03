@@ -30,3 +30,7 @@ venv/
 *.db
 *.sqlite
 *.sqlite3
+
+# Phase II: downloaded and extracted GTFS data
+data/raw/
+data/working/
