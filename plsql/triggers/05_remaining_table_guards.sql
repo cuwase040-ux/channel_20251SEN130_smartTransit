@@ -1,0 +1,155 @@
+
+-- Student: Uwase Channel
+-- Student ID: 20251SEN130
+-- Group: I
+-- Project: Smart Transit Monitor
+-- Phase VI: Remaining DML protection triggers
+
+CREATE OR REPLACE TRIGGER TRG_AGENCY_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON AGENCY
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'AGENCY', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20063, 'DML denied on AGENCY: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'AGENCY', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER TRG_DELAY_SUMMARY_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON DELAY_SUMMARY
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'DELAY_SUMMARY', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20064, 'DML denied on DELAY_SUMMARY: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'DELAY_SUMMARY', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER TRG_OBSERVER_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON OBSERVER
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'OBSERVER', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20065, 'DML denied on OBSERVER: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'OBSERVER', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER TRG_SST_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON SCHEDULED_STOP_TIME
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'SCHEDULED_STOP_TIME', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20066, 'DML denied on SCHEDULED_STOP_TIME: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'SCHEDULED_STOP_TIME', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER TRG_SCHEDULED_TRIP_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON SCHEDULED_TRIP
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'SCHEDULED_TRIP', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20067, 'DML denied on SCHEDULED_TRIP: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'SCHEDULED_TRIP', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER TRG_SERVICE_CALENDAR_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON SERVICE_CALENDAR
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'SERVICE_CALENDAR', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20068, 'DML denied on SERVICE_CALENDAR: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'SERVICE_CALENDAR', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+CREATE OR REPLACE TRIGGER TRG_STOP_DML_GUARD
+BEFORE INSERT OR UPDATE OR DELETE ON STOP
+DECLARE
+    V_OPERATION VARCHAR2(10);
+BEGIN
+    IF INSERTING THEN V_OPERATION := 'INSERT';
+    ELSIF UPDATING THEN V_OPERATION := 'UPDATE';
+    ELSE V_OPERATION := 'DELETE';
+    END IF;
+
+    IF FN_IS_RESTRICTED_DAY(TRUNC(SYSDATE)) = 1 THEN
+        PR_LOG_DML_ATTEMPT(USER, 'STOP', V_OPERATION, 'DENIED',
+                           'DML blocked: weekday or public holiday');
+        RAISE_APPLICATION_ERROR(-20069, 'DML denied on STOP: weekdays and public holidays are restricted.');
+    ELSE
+        PR_LOG_DML_ATTEMPT(USER, 'STOP', V_OPERATION, 'ALLOWED',
+                           'DML permitted: ordinary weekend');
+    END IF;
+END;
+/
+
+SHOW ERRORS;

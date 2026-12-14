@@ -1,0 +1,127 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Mon Dec 14 12:31:16 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN2_CLEAN.trc
+Sort options: execpu  fchcpu  prscpu  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SELECT
+    r.ROUTE_ID,
+    r.ROUTE_LONG_NAME,
+    o.RECORD_STATUS,
+    COUNT(*) AS OBSERVATION_COUNT,
+    ROUND(AVG(o.DELAY_MINUTES), 2) AS AVG_DELAY_MINUTES
+FROM TRIP_OBSERVATION o
+JOIN SCHEDULED_STOP_TIME sst
+    ON o.SCHEDULED_STOP_TIME_ID = sst.SCHEDULED_STOP_TIME_ID
+JOIN SCHEDULED_TRIP t
+    ON sst.TRIP_ID = t.TRIP_ID
+JOIN ROUTE r
+    ON t.ROUTE_ID = r.ROUTE_ID
+GROUP BY
+    r.ROUTE_ID,
+    r.ROUTE_LONG_NAME,
+    o.RECORD_STATUS
+ORDER BY r.ROUTE_ID
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.04       0.03          0          0          1           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0         13          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.04       0.04          0         13          1           1
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 110  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+         1          1          1  SORT GROUP BY (cr=13 pr=0 pw=0 time=2145 us starts=1 cost=7 size=71 card=1)
+         1          1          1   NESTED LOOPS  (cr=13 pr=0 pw=0 time=867 us starts=1 cost=6 size=71 card=1)
+         1          1          1    NESTED LOOPS  (cr=12 pr=0 pw=0 time=822 us starts=1 cost=6 size=71 card=1)
+         1          1          1     NESTED LOOPS  (cr=11 pr=0 pw=0 time=753 us starts=1 cost=5 size=42 card=1)
+         1          1          1      NESTED LOOPS  (cr=9 pr=0 pw=0 time=614 us starts=1 cost=4 size=29 card=1)
+         1          1          1       TABLE ACCESS FULL TRIP_OBSERVATION (cr=6 pr=0 pw=0 time=405 us starts=1 cost=3 size=16 card=1)
+         1          1          1       TABLE ACCESS BY INDEX ROWID SCHEDULED_STOP_TIME (cr=3 pr=0 pw=0 time=207 us starts=1 cost=1 size=13 card=1)
+         1          1          1        INDEX UNIQUE SCAN PK_SCHEDULED_STOP_TIME (cr=2 pr=0 pw=0 time=129 us starts=1 cost=0 size=0 card=1)(object id 76803)
+         1          1          1      TABLE ACCESS BY INDEX ROWID SCHEDULED_TRIP (cr=2 pr=0 pw=0 time=136 us starts=1 cost=1 size=13 card=1)
+         1          1          1       INDEX UNIQUE SCAN PK_SCHEDULED_TRIP (cr=1 pr=0 pw=0 time=67 us starts=1 cost=0 size=0 card=1)(object id 76800)
+         1          1          1     INDEX UNIQUE SCAN PK_ROUTE (cr=1 pr=0 pw=0 time=66 us starts=1 cost=0 size=0 card=1)(object id 76796)
+         1          1          1    TABLE ACCESS BY INDEX ROWID ROUTE (cr=1 pr=0 pw=0 time=41 us starts=1 cost=1 size=29 card=1)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.00       0.00          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        4      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 110  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        3      0.04       0.04          0          0          1           0
+Execute      3      0.00       0.00          0          0          0           0
+Fetch        2      0.00       0.00          0         13          0           1
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        8      0.04       0.04          0         13          1           1
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse       12      0.00       0.00          0          0          0           0
+Execute     14      0.00       0.00          0          2          3           1
+Fetch       13      0.00       0.00          0         26          0          13
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total       39      0.00       0.00          0         28          3          14
+
+Misses in library cache during parse: 0
+
+    2  user  SQL statements in session.
+    3  internal SQL statements in session.
+    5  SQL statements in session.
+********************************************************************************
+Trace file: C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN2_CLEAN.trc
+Trace file compatibility: 12.2.0.0
+Sort options: execpu  fchcpu  prscpu  
+       1  session in tracefile.
+       2  user  SQL statements in trace file.
+       3  internal SQL statements in trace file.
+       5  SQL statements in trace file.
+       5  unique SQL statements in trace file.
+     145  lines in trace file.
+      39  elapsed seconds in trace file.
+
+

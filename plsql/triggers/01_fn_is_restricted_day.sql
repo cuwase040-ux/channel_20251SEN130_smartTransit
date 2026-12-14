@@ -1,0 +1,30 @@
+
+-- Student: Uwase Channel
+-- Student ID: 20251SEN130
+-- Group: I
+-- Project: Smart Transit Monitor
+-- Phase VI: Date restriction function
+
+CREATE OR REPLACE FUNCTION FN_IS_RESTRICTED_DAY (
+    P_CHECK_DATE IN DATE
+) RETURN NUMBER
+IS
+    V_DAY_NUMBER NUMBER;
+    V_HOLIDAY_COUNT NUMBER;
+BEGIN
+    -- Monday = 1 through Sunday = 7
+    V_DAY_NUMBER := TRUNC(P_CHECK_DATE) - TRUNC(P_CHECK_DATE, 'IW') + 1;
+
+    SELECT COUNT(*)
+    INTO V_HOLIDAY_COUNT
+    FROM HOLIDAYS
+    WHERE TRUNC(HOLIDAY_DATE) = TRUNC(P_CHECK_DATE);
+
+    IF V_DAY_NUMBER BETWEEN 1 AND 5 OR V_HOLIDAY_COUNT > 0 THEN
+        RETURN 1;
+    ELSE
+        RETURN 0;
+    END IF;
+END;
+/
+SHOW ERRORS;

@@ -1,0 +1,63 @@
+Trace file C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN1.trc
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 26300
+ORACLE_HOME = C:\Apps\_db_home
+Node name           : DESKTOP-57I5UV7
+CPU                 : 8 - type 86644 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:780M/7998M, Ph+PgF:4843M/27516M 
+Instance name: orcl
+Redo thread mounted by this instance: 1
+Oracle process number: 82
+Windows thread id: 14408, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-14T11:55:48.774404+02:00 (ORCLPDB(3))
+*** SESSION ID:(264.53301) 2026-12-14T11:55:48.774404+02:00
+*** CLIENT ID:() 2026-12-14T11:55:48.774404+02:00
+*** SERVICE NAME:(orclpdb) 2026-12-14T11:55:48.774404+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-14T11:55:48.774404+02:00
+*** ACTION NAME:() 2026-12-14T11:55:48.774404+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-14T11:55:48.774404+02:00
+*** CONTAINER ID:(3) 2026-12-14T11:55:48.774404+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-14T11:55:48.774404+02:00
+*** CONNECTION ID:(RKUm9fQXT3abXEF7TPlsaw==) 2026-12-14T11:55:48.775579+02:00
+ 
+
+*** TRACE CONTINUED FROM FILE C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408.trc ***
+
+CLOSE #2214897508040:c=0,e=1487,dep=0,type=1,tim=459166146725
+=====================
+PARSING IN CURSOR #2214897487504 len=91 dep=0 uid=110 oct=3 lid=110 tim=459166197093 hv=2016515186 ad='7ffeccc7dba0' sqlid='3nk1aj5w3353k'
+SELECT
+    ROUTE_ID,
+    ROUTE_SHORT_NAME,
+    ROUTE_LONG_NAME
+FROM ROUTE
+ORDER BY ROUTE_ID
+END OF STMT
+PARSE #2214897487504:c=15285,e=28487,p=0,cr=0,cu=0,mis=1,r=0,dep=0,og=1,plh=3968810686,tim=459166197091
+EXEC #2214897487504:c=1901,e=1900,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=3968810686,tim=459166199179
+FETCH #2214897487504:c=2078,e=2077,p=0,cr=2,cu=0,mis=0,r=1,dep=0,og=1,plh=3968810686,tim=459166202873
+FETCH #2214897487504:c=571,e=570,p=0,cr=2,cu=0,mis=0,r=15,dep=0,og=1,plh=3968810686,tim=459166204420
+FETCH #2214897487504:c=56,e=55,p=0,cr=2,cu=0,mis=0,r=15,dep=0,og=1,plh=3968810686,tim=459166210454
+FETCH #2214897487504:c=62,e=61,p=0,cr=2,cu=0,mis=0,r=15,dep=0,og=1,plh=3968810686,tim=459166214910
+FETCH #2214897487504:c=82,e=82,p=0,cr=3,cu=0,mis=0,r=10,dep=0,og=1,plh=3968810686,tim=459166218043
+STAT #2214897487504 id=1 cnt=56 pid=0 pos=1 obj=76795 op='TABLE ACCESS BY INDEX ROWID ROUTE (cr=11 pr=0 pw=0 str=1 time=350 us cost=2 size=1815 card=55)'
+STAT #2214897487504 id=2 cnt=56 pid=1 pos=1 obj=76796 op='INDEX FULL SCAN PK_ROUTE (cr=5 pr=0 pw=0 str=1 time=673 us cost=1 size=0 card=55)'
+
+*** 2026-12-14T11:56:30.811462+02:00 (ORCLPDB(3))
+CLOSE #2214897487504:c=0,e=23,dep=0,type=0,tim=459208201678
+=====================
+PARSING IN CURSOR #2214897487504 len=35 dep=0 uid=110 oct=42 lid=110 tim=459208204462 hv=4067503723 ad='0' sqlid='0pgs023t72bmb'
+ALTER SESSION SET SQL_TRACE = FALSE
+END OF STMT
+PARSE #2214897487504:c=0,e=2418,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=459208204461
+EXEC #2214897487504:c=0,e=96,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=459208204747
+
+*** 2026-12-14T11:58:05.145179+02:00 (ORCLPDB(3))
+
+*** TRACE CONTINUES IN FILE C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN2.trc ***
+

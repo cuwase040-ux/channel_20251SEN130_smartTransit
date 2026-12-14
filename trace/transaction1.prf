@@ -1,0 +1,105 @@
+
+TKPROF: Release 21.0.0.0.0 - Development on Mon Dec 14 12:20:04 2026
+
+Copyright (c) 1982, 2021, Oracle and/or its affiliates.  All rights reserved.
+
+Trace file: C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN1.trc
+Sort options: execpu  fchcpu  prscpu  
+********************************************************************************
+count    = number of times OCI procedure was executed
+cpu      = cpu time in seconds executing 
+elapsed  = elapsed time in seconds executing
+disk     = number of physical reads of buffers from disk
+query    = number of buffers gotten for consistent read
+current  = number of buffers gotten in current mode (usually for update)
+rows     = number of rows processed by the fetch or execute call
+********************************************************************************
+
+SELECT
+    ROUTE_ID,
+    ROUTE_SHORT_NAME,
+    ROUTE_LONG_NAME
+FROM ROUTE
+ORDER BY ROUTE_ID
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.01       0.02          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        5      0.00       0.00          0         11          0          56
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        7      0.02       0.03          0         11          0          56
+
+Misses in library cache during parse: 1
+Optimizer mode: ALL_ROWS
+Parsing user id: 110  
+Number of plan statistics captured: 1
+
+Rows (1st) Rows (avg) Rows (max)  Row Source Operation
+---------- ---------- ----------  ---------------------------------------------------
+        56         56         56  TABLE ACCESS BY INDEX ROWID ROUTE (cr=11 pr=0 pw=0 time=350 us starts=1 cost=2 size=1815 card=55)
+        56         56         56   INDEX FULL SCAN PK_ROUTE (cr=5 pr=0 pw=0 time=673 us starts=1 cost=1 size=0 card=55)(object id 76796)
+
+********************************************************************************
+
+SQL ID: 0pgs023t72bmb Plan Hash: 0
+
+ALTER SESSION SET SQL_TRACE = FALSE
+
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        1      0.00       0.00          0          0          0           0
+Execute      1      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        2      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+Parsing user id: 110  
+
+
+
+********************************************************************************
+
+OVERALL TOTALS FOR ALL NON-RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        2      0.01       0.03          0          0          0           0
+Execute      2      0.00       0.00          0          0          0           0
+Fetch        5      0.00       0.00          0         11          0          56
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        9      0.02       0.03          0         11          0          56
+
+Misses in library cache during parse: 1
+
+
+OVERALL TOTALS FOR ALL RECURSIVE STATEMENTS
+
+call     count       cpu    elapsed       disk      query    current        rows
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+Parse        0      0.00       0.00          0          0          0           0
+Execute      0      0.00       0.00          0          0          0           0
+Fetch        0      0.00       0.00          0          0          0           0
+------- ------  -------- ---------- ---------- ---------- ----------  ----------
+total        0      0.00       0.00          0          0          0           0
+
+Misses in library cache during parse: 0
+
+    2  user  SQL statements in session.
+    0  internal SQL statements in session.
+    2  SQL statements in session.
+********************************************************************************
+Trace file: C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN1.trc
+Trace file compatibility: 12.2.0.0
+Sort options: execpu  fchcpu  prscpu  
+       1  session in tracefile.
+       2  user  SQL statements in trace file.
+       0  internal SQL statements in trace file.
+       2  SQL statements in trace file.
+       2  unique SQL statements in trace file.
+      63  lines in trace file.
+      42  elapsed seconds in trace file.
+
+

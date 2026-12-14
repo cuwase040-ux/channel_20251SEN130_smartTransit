@@ -1,0 +1,145 @@
+Trace file C:\APPS\diag\rdbms\orcl\orcl\trace\orcl_ora_14408_PHASE6_TXN2_CLEAN.trc
+Oracle Database 21c Enterprise Edition Release 21.0.0.0.0 - Production
+Version 21.3.0.0.0
+Build label:    RDBMS_21.3.0.0.0_WINDOWS.X64_210927
+Windows NT Version V10.0  OS Build 26300
+ORACLE_HOME = C:\Apps\_db_home
+Node name           : DESKTOP-57I5UV7
+CPU                 : 8 - type 86644 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:849M/7998M, Ph+PgF:4620M/27516M 
+Instance name: orcl
+Redo thread mounted by this instance: 1
+Oracle process number: 82
+Windows thread id: 14408, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-14T12:29:04.834887+02:00 (ORCLPDB(3))
+*** SESSION ID:(264.53301) 2026-12-14T12:29:04.834887+02:00
+*** CLIENT ID:() 2026-12-14T12:29:04.834887+02:00
+*** SERVICE NAME:(orclpdb) 2026-12-14T12:29:04.834887+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-14T12:29:04.835822+02:00
+*** ACTION NAME:() 2026-12-14T12:29:04.835822+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-14T12:29:04.835822+02:00
+*** CONTAINER ID:(3) 2026-12-14T12:29:04.835822+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-14T12:29:04.844549+02:00
+*** CONNECTION ID:(RKUm9fQXT3abXEF7TPlsaw==) 2026-12-14T12:29:04.845728+02:00
+ 
+CLOSE #2214897469744:c=0,e=1446,dep=0,type=1,tim=461162212651
+=====================
+PARSING IN CURSOR #2214898083136 len=35 dep=0 uid=110 oct=42 lid=110 tim=461162237342 hv=4067503723 ad='0' sqlid='0pgs023t72bmb'
+ALTER SESSION SET SQL_TRACE = FALSE
+END OF STMT
+PARSE #2214898083136:c=1188,e=1188,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=461162237341
+EXEC #2214898083136:c=87,e=87,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=461162237705
+
+*** 2026-12-14T12:29:41.377143+02:00 (ORCLPDB(3))
+CLOSE #2214897469744:c=0,e=5,dep=0,type=3,tim=461198767631
+=====================
+PARSING IN CURSOR #2214898080352 len=42 dep=1 uid=0 oct=3 lid=0 tim=461198776255 hv=844002283 ad='7ffea50d7f40' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2214898080352:c=0,e=657,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198776254
+EXEC #2214898080352:c=0,e=1267,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198777874
+FETCH #2214898080352:c=0,e=126,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198778064
+STAT #2214898080352 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=134 us cost=1 size=15 card=1)'
+CLOSE #2214898080352:c=0,e=94,dep=1,type=1,tim=461198778195
+PARSE #2214898080352:c=0,e=20,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198781251
+EXEC #2214898080352:c=0,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198781331
+FETCH #2214898080352:c=0,e=14,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198781373
+CLOSE #2214898080352:c=0,e=8,dep=1,type=3,tim=461198781404
+PARSE #2214898080352:c=19,e=20,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198783224
+EXEC #2214898080352:c=21,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198783319
+FETCH #2214898080352:c=15,e=15,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198783362
+CLOSE #2214898080352:c=9,e=9,dep=1,type=3,tim=461198783395
+PARSE #2214898080352:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198785223
+EXEC #2214898080352:c=20,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198785316
+FETCH #2214898080352:c=15,e=15,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198785360
+CLOSE #2214898080352:c=9,e=9,dep=1,type=3,tim=461198785397
+PARSE #2214898080352:c=14,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198787049
+EXEC #2214898080352:c=18,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198787131
+FETCH #2214898080352:c=35,e=36,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198787196
+CLOSE #2214898080352:c=9,e=10,dep=1,type=3,tim=461198787241
+PARSE #2214898080352:c=23,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198789021
+EXEC #2214898080352:c=24,e=24,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198789129
+FETCH #2214898080352:c=18,e=18,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198789243
+CLOSE #2214898080352:c=10,e=11,dep=1,type=3,tim=461198789283
+PARSE #2214898080352:c=64,e=65,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198791477
+EXEC #2214898080352:c=45,e=44,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198791681
+FETCH #2214898080352:c=16,e=16,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198791725
+CLOSE #2214898080352:c=11,e=10,dep=1,type=3,tim=461198791758
+PARSE #2214898080352:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198793584
+EXEC #2214898080352:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198793662
+FETCH #2214898080352:c=0,e=12,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198793700
+CLOSE #2214898080352:c=0,e=7,dep=1,type=3,tim=461198793729
+PARSE #2214898080352:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198794391
+EXEC #2214898080352:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198794449
+FETCH #2214898080352:c=0,e=8,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198794483
+CLOSE #2214898080352:c=0,e=6,dep=1,type=3,tim=461198794511
+PARSE #2214898080352:c=0,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198796047
+EXEC #2214898080352:c=0,e=19,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198796134
+FETCH #2214898080352:c=0,e=14,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198796176
+CLOSE #2214898080352:c=0,e=9,dep=1,type=3,tim=461198796208
+PARSE #2214898080352:c=24,e=25,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198798225
+EXEC #2214898080352:c=29,e=29,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198798347
+FETCH #2214898080352:c=22,e=22,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198798411
+CLOSE #2214898080352:c=19,e=20,dep=1,type=3,tim=461198798467
+PARSE #2214898080352:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198800408
+EXEC #2214898080352:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1884964958,tim=461198800480
+FETCH #2214898080352:c=12,e=12,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1884964958,tim=461198800518
+CLOSE #2214898080352:c=7,e=8,dep=1,type=3,tim=461198800548
+=====================
+PARSING IN CURSOR #2214897473808 len=280 dep=1 uid=0 oct=3 lid=0 tim=461198802014 hv=1206160403 ad='7ffec279d120' sqlid='5ty7pv13y930m'
+select count(*) from sys.col_group_usage$  where obj# = :1 and cols = :2 and trunc(sysdate) = trunc(timestamp) and bitand(flags, :3) = :3 and (cols_range is null and length(:4) = 0 or cols_range is not null and cols_range = dbms_auto_index_internal.merge_cols_str(cols_range, :4))
+END OF STMT
+EXEC #2214897473808:c=269,e=269,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=1347681019,tim=461198802013
+FETCH #2214897473808:c=118,e=118,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=4,plh=1347681019,tim=461198802247
+CLOSE #2214897473808:c=2,e=3,dep=1,type=3,tim=461198803313
+=====================
+PARSING IN CURSOR #2214897462904 len=380 dep=1 uid=0 oct=189 lid=0 tim=461198809098 hv=504482607 ad='7ffea3b67570' sqlid='gwj42q4g13ktg'
+merge into sys.col_group_usage$ d using (select :1 obj#, :2 cols from dual) s on (d.obj# = s.obj# and d.cols = s.cols) when matched then update set d.timestamp = :3, d.flags = d.flags + :4 - bitand(d.flags, :4), d.cols_range = dbms_auto_index_internal.merge_cols_str(d.cols_range, :5) when not matched then insert (obj#, cols, timestamp, flags, cols_range) values (:1,:2,:3,:4,:5)
+END OF STMT
+EXEC #2214897462904:c=0,e=5545,p=0,cr=2,cu=3,mis=0,r=1,dep=1,og=4,plh=2584145072,tim=461198809095
+CLOSE #2214897462904:c=0,e=4,dep=1,type=3,tim=461198809464
+=====================
+PARSING IN CURSOR #2214898081744 len=456 dep=0 uid=110 oct=3 lid=110 tim=461198815808 hv=2350451501 ad='7ffed3b32350' sqlid='52hp7qk61k2td'
+SELECT
+    r.ROUTE_ID,
+    r.ROUTE_LONG_NAME,
+    o.RECORD_STATUS,
+    COUNT(*) AS OBSERVATION_COUNT,
+    ROUND(AVG(o.DELAY_MINUTES), 2) AS AVG_DELAY_MINUTES
+FROM TRIP_OBSERVATION o
+JOIN SCHEDULED_STOP_TIME sst
+    ON o.SCHEDULED_STOP_TIME_ID = sst.SCHEDULED_STOP_TIME_ID
+JOIN SCHEDULED_TRIP t
+    ON sst.TRIP_ID = t.TRIP_ID
+JOIN ROUTE r
+    ON t.ROUTE_ID = r.ROUTE_ID
+GROUP BY
+    r.ROUTE_ID,
+    r.ROUTE_LONG_NAME,
+    o.RECORD_STATUS
+ORDER BY r.ROUTE_ID
+END OF STMT
+PARSE #2214898081744:c=45237,e=48031,p=0,cr=28,cu=4,mis=1,r=0,dep=0,og=1,plh=437360031,tim=461198815807
+EXEC #2214898081744:c=282,e=282,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=437360031,tim=461198816389
+FETCH #2214898081744:c=2962,e=2961,p=0,cr=13,cu=0,mis=0,r=1,dep=0,og=1,plh=437360031,tim=461198819458
+FETCH #2214898081744:c=26,e=26,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=1,plh=437360031,tim=461198821831
+STAT #2214898081744 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT GROUP BY (cr=13 pr=0 pw=0 str=1 time=2145 us cost=7 size=71 card=1)'
+STAT #2214898081744 id=2 cnt=1 pid=1 pos=1 obj=0 op='NESTED LOOPS  (cr=13 pr=0 pw=0 str=1 time=867 us cost=6 size=71 card=1)'
+STAT #2214898081744 id=3 cnt=1 pid=2 pos=1 obj=0 op='NESTED LOOPS  (cr=12 pr=0 pw=0 str=1 time=822 us cost=6 size=71 card=1)'
+STAT #2214898081744 id=4 cnt=1 pid=3 pos=1 obj=0 op='NESTED LOOPS  (cr=11 pr=0 pw=0 str=1 time=753 us cost=5 size=42 card=1)'
+STAT #2214898081744 id=5 cnt=1 pid=4 pos=1 obj=0 op='NESTED LOOPS  (cr=9 pr=0 pw=0 str=1 time=614 us cost=4 size=29 card=1)'
+STAT #2214898081744 id=6 cnt=1 pid=5 pos=1 obj=76807 op='TABLE ACCESS FULL TRIP_OBSERVATION (cr=6 pr=0 pw=0 str=1 time=405 us cost=3 size=16 card=1)'
+STAT #2214898081744 id=7 cnt=1 pid=5 pos=2 obj=76801 op='TABLE ACCESS BY INDEX ROWID SCHEDULED_STOP_TIME (cr=3 pr=0 pw=0 str=1 time=207 us cost=1 size=13 card=1)'
+STAT #2214898081744 id=8 cnt=1 pid=7 pos=1 obj=76803 op='INDEX UNIQUE SCAN PK_SCHEDULED_STOP_TIME (cr=2 pr=0 pw=0 str=1 time=129 us cost=0 size=0 card=1)'
+STAT #2214898081744 id=9 cnt=1 pid=4 pos=2 obj=76799 op='TABLE ACCESS BY INDEX ROWID SCHEDULED_TRIP (cr=2 pr=0 pw=0 str=1 time=136 us cost=1 size=13 card=1)'
+STAT #2214898081744 id=10 cnt=1 pid=9 pos=1 obj=76800 op='INDEX UNIQUE SCAN PK_SCHEDULED_TRIP (cr=1 pr=0 pw=0 str=1 time=67 us cost=0 size=0 card=1)'
+STAT #2214898081744 id=11 cnt=1 pid=3 pos=2 obj=76796 op='INDEX UNIQUE SCAN PK_ROUTE (cr=1 pr=0 pw=0 str=1 time=66 us cost=0 size=0 card=1)'
+STAT #2214898081744 id=12 cnt=1 pid=2 pos=2 obj=76795 op='TABLE ACCESS BY INDEX ROWID ROUTE (cr=1 pr=0 pw=0 str=1 time=41 us cost=1 size=29 card=1)'
+
+*** 2026-12-14T12:29:44.791775+02:00 (ORCLPDB(3))
+CLOSE #2214898081744:c=0,e=26,dep=0,type=0,tim=461202182112
+PARSE #2214898083136:c=0,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=461202182369
+EXEC #2214898083136:c=0,e=64,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=461202182491
