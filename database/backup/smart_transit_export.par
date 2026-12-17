@@ -1,0 +1,5 @@
+SCHEMAS=TRANSIT_USER
+DIRECTORY=DATA_PUMP_DIR
+DUMPFILE=smart_transit_phase7.dmp
+LOGFILE=smart_transit_export.log
+EXCLUDE=STATISTICS
